@@ -6,6 +6,7 @@ import gsap from 'gsap'
 import HeroSlide from './components/slides/HeroSlide.vue'
 import ProblemCrisis from './components/slides/ProblemCrisis.vue'
 import ProblemCHU from './components/slides/ProblemCHU.vue'
+import SystemArchitecture from './components/slides/SystemArchitecture.vue'
 import SolutionOverview from './components/slides/SolutionOverview.vue'
 import HowItWorks1 from './components/slides/HowItWorks1.vue'
 import HowItWorks2 from './components/slides/HowItWorks2.vue'
@@ -26,6 +27,7 @@ const slides = [
   HeroSlide,
   ProblemCrisis,
   ProblemCHU,
+  SystemArchitecture,
   SolutionOverview,
   HowItWorks1,
   HowItWorks2,
