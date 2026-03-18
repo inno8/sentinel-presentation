@@ -14,7 +14,7 @@ import HowItWorks2 from './components/slides/HowItWorks2.vue'
 import HowItWorks3 from './components/slides/HowItWorks3.vue'
 import Scenarios from './components/slides/Scenarios.vue'
 import Security from './components/slides/Security.vue'
-import Benefits from './components/slides/Benefits.vue'
+import Resilience from './components/slides/Resilience.vue'
 import Timeline from './components/slides/Timeline.vue'
 import Budget from './components/slides/Budget.vue'
 import Contact from './components/slides/Contact.vue'
@@ -31,7 +31,7 @@ const slides = [
   CompleteFlow,
   Scenarios,
   Security,
-  Benefits,
+  Resilience,
   Timeline,
   Budget,
   Contact
