@@ -7,6 +7,7 @@ import HeroSlide from './components/slides/HeroSlide.vue'
 import ProblemCrisis from './components/slides/ProblemCrisis.vue'
 import ProblemCHU from './components/slides/ProblemCHU.vue'
 import SystemArchitecture from './components/slides/SystemArchitecture.vue'
+import CompleteFlow from './components/slides/CompleteFlow.vue'
 import SolutionOverview from './components/slides/SolutionOverview.vue'
 import HowItWorks1 from './components/slides/HowItWorks1.vue'
 import HowItWorks2 from './components/slides/HowItWorks2.vue'
@@ -27,6 +28,7 @@ const slides = [
   HowItWorks2,
   HowItWorks3,
   SystemArchitecture,
+  CompleteFlow,
   Scenarios,
   Security,
   Benefits,
