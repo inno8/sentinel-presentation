@@ -17,10 +17,7 @@ import Security from './components/slides/Security.vue'
 import Benefits from './components/slides/Benefits.vue'
 import Timeline from './components/slides/Timeline.vue'
 import Budget from './components/slides/Budget.vue'
-import Pricing from './components/slides/Pricing.vue'
-import WhyHMS from './components/slides/WhyHMS.vue'
 import Proof from './components/slides/Proof.vue'
-import CallToAction from './components/slides/CallToAction.vue'
 import Contact from './components/slides/Contact.vue'
 
 const slides = [
@@ -38,10 +35,7 @@ const slides = [
   Benefits,
   Timeline,
   Budget,
-  Pricing,
-  WhyHMS,
   Proof,
-  CallToAction,
   Contact
 ]
 
