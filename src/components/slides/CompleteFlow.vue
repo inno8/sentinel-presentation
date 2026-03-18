@@ -9,16 +9,16 @@ onMounted(() => {
     { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }
   )
   
-  // Nodes appear sequentially following the flow
+  // Nodes appear sequentially
   gsap.fromTo('.flow-node',
     { opacity: 0, scale: 0.5 },
-    { opacity: 1, scale: 1, duration: 0.4, stagger: 0.15, ease: 'back.out(1.7)', delay: 0.3 }
+    { opacity: 1, scale: 1, duration: 0.4, stagger: 0.1, ease: 'back.out(1.7)', delay: 0.3 }
   )
   
-  // Phase labels
-  gsap.fromTo('.phase-label',
-    { opacity: 0, y: -20 },
-    { opacity: 1, y: 0, duration: 0.4, stagger: 0.2, ease: 'power3.out', delay: 0.5 }
+  // Connections fade in
+  gsap.fromTo('.connection-path',
+    { strokeDashoffset: 1000 },
+    { strokeDashoffset: 0, duration: 2, stagger: 0.2, ease: 'power2.out', delay: 0.5 }
   )
 })
 </script>
@@ -28,184 +28,297 @@ onMounted(() => {
     <div class="title-section">
       <span class="tag">FLUX COMPLET</span>
       <h2>De l'entrée à <span class="highlight">la sortie</span></h2>
+      <p class="subtitle">Le parcours patient en 4 étapes</p>
     </div>
     
-    <div class="flow-diagram">
-      <!-- SVG Connections -->
-      <svg class="connections-svg" viewBox="0 0 1200 500">
+    <div class="flow-container">
+      <!-- Main Flow SVG -->
+      <svg class="flow-svg" viewBox="0 0 1100 380">
         <defs>
-          <linearGradient id="grad-entry" x1="0%" y1="0%" x2="100%" y2="0%">
+          <!-- Gradients -->
+          <linearGradient id="grad-purple" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#8B5CF6" />
-            <stop offset="100%" stop-color="#3B82F6" />
+            <stop offset="100%" stop-color="#A78BFA" />
           </linearGradient>
-          <linearGradient id="grad-stay" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id="grad-blue" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#3B82F6" />
-            <stop offset="100%" stop-color="#EC4899" />
+            <stop offset="100%" stop-color="#60A5FA" />
           </linearGradient>
-          <linearGradient id="grad-link" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id="grad-pink" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#EC4899" />
-            <stop offset="100%" stop-color="#10B981" />
+            <stop offset="100%" stop-color="#F472B6" />
           </linearGradient>
-          <linearGradient id="grad-exit" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id="grad-green" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#10B981" />
-            <stop offset="100%" stop-color="#10B981" />
+            <stop offset="100%" stop-color="#34D399" />
           </linearGradient>
+          
+          <!-- Arrow marker -->
+          <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#A78BFA" />
+          </marker>
+          <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#60A5FA" />
+          </marker>
+          <marker id="arrow-pink" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#F472B6" />
+          </marker>
+          <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#34D399" />
+          </marker>
+          
+          <!-- Glow filter -->
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
         </defs>
         
-        <!-- Phase 1: Entry flow -->
-        <path class="connection-line" d="M120,250 L200,250" stroke="url(#grad-entry)" />
-        <path class="connection-line" d="M280,250 L360,250" stroke="url(#grad-entry)" />
+        <!-- PHASE 1: ENTRÉE (Purple) -->
+        <g class="phase-group">
+          <!-- Patient to Fingerprint -->
+          <path class="connection-path" 
+                d="M95,190 L155,190" 
+                stroke="url(#grad-purple)" 
+                stroke-width="4"
+                fill="none"
+                marker-end="url(#arrow-purple)"
+                filter="url(#glow)" />
+          
+          <!-- Animated packet -->
+          <circle class="packet" r="6" fill="#8B5CF6">
+            <animateMotion dur="1.5s" repeatCount="indefinite" path="M95,190 L155,190" />
+          </circle>
+        </g>
         
-        <!-- Phase 2: Database connection -->
-        <path class="connection-line" d="M440,250 L500,250" stroke="url(#grad-stay)" />
-        <path class="connection-line vertical" d="M540,200 L540,150" stroke="#3B82F6" />
+        <!-- Fingerprint to Database -->
+        <g class="phase-group">
+          <path class="connection-path" 
+                d="M215,190 L275,190" 
+                stroke="url(#grad-purple)" 
+                stroke-width="4"
+                fill="none"
+                marker-end="url(#arrow-purple)"
+                filter="url(#glow)" />
+          <circle class="packet" r="6" fill="#8B5CF6">
+            <animateMotion dur="1.5s" repeatCount="indefinite" path="M215,190 L275,190" begin="0.3s" />
+          </circle>
+        </g>
         
-        <!-- Phase 3: Linking -->
-        <path class="connection-line" d="M580,250 L650,250" stroke="url(#grad-link)" />
-        <path class="connection-line" d="M730,220 L730,180" stroke="#EC4899" />
-        <path class="connection-line" d="M730,280 L730,320" stroke="#EC4899" />
-        <path class="connection-line" d="M770,150 C820,150 820,350 770,350" stroke="#10B981" stroke-dasharray="4 4" />
+        <!-- PHASE 2: ENREGISTREMENT (Blue) -->
+        <g class="phase-group">
+          <!-- Database to NFC -->
+          <path class="connection-path" 
+                d="M335,190 L395,190" 
+                stroke="url(#grad-blue)" 
+                stroke-width="4"
+                fill="none"
+                marker-end="url(#arrow-blue)"
+                filter="url(#glow)" />
+          <circle class="packet" r="6" fill="#3B82F6">
+            <animateMotion dur="1.5s" repeatCount="indefinite" path="M335,190 L395,190" begin="0.6s" />
+          </circle>
+        </g>
         
-        <!-- Phase 4: Exit -->
-        <path class="connection-line" d="M810,250 L880,250" stroke="url(#grad-exit)" />
-        <path class="connection-line" d="M960,250 L1040,250" stroke="url(#grad-exit)" />
+        <!-- PHASE 3: LIAISON (Pink) -->
+        <g class="phase-group">
+          <!-- NFC to Mother -->
+          <path class="connection-path curved" 
+                d="M455,170 Q480,100 530,100" 
+                stroke="url(#grad-pink)" 
+                stroke-width="4"
+                fill="none"
+                marker-end="url(#arrow-pink)"
+                filter="url(#glow)" />
+          <circle class="packet" r="6" fill="#EC4899">
+            <animateMotion dur="2s" repeatCount="indefinite" path="M455,170 Q480,100 530,100" begin="0.9s" />
+          </circle>
+          
+          <!-- NFC to Baby -->
+          <path class="connection-path curved" 
+                d="M455,210 Q480,280 530,280" 
+                stroke="url(#grad-pink)" 
+                stroke-width="4"
+                fill="none"
+                marker-end="url(#arrow-pink)"
+                filter="url(#glow)" />
+          <circle class="packet" r="6" fill="#EC4899">
+            <animateMotion dur="2s" repeatCount="indefinite" path="M455,210 Q480,280 530,280" begin="1.2s" />
+          </circle>
+          
+          <!-- Mother-Baby Link (bidirectional) -->
+          <path class="connection-path link-line" 
+                d="M570,130 L570,250" 
+                stroke="#EC4899" 
+                stroke-width="3"
+                stroke-dasharray="8 4"
+                fill="none"
+                filter="url(#glow)" />
+          <circle class="packet link-packet" r="5" fill="#EC4899">
+            <animateMotion dur="1s" repeatCount="indefinite" path="M570,130 L570,250" />
+          </circle>
+          <circle class="packet link-packet" r="5" fill="#EC4899">
+            <animateMotion dur="1s" repeatCount="indefinite" path="M570,250 L570,130" begin="0.5s" />
+          </circle>
+          
+          <!-- Mother to Checkpoint -->
+          <path class="connection-path curved" 
+                d="M610,100 Q680,100 720,150" 
+                stroke="url(#grad-green)" 
+                stroke-width="4"
+                fill="none"
+                marker-end="url(#arrow-green)"
+                filter="url(#glow)" />
+          
+          <!-- Baby to Checkpoint -->
+          <path class="connection-path curved" 
+                d="M610,280 Q680,280 720,230" 
+                stroke="url(#grad-green)" 
+                stroke-width="4"
+                fill="none"
+                marker-end="url(#arrow-green)"
+                filter="url(#glow)" />
+        </g>
         
-        <!-- Animated packets - Full journey -->
-        <circle class="data-packet journey" r="8" fill="#8B5CF6">
-          <animate attributeName="fill" values="#8B5CF6;#3B82F6;#EC4899;#10B981;#10B981" dur="6s" repeatCount="indefinite" />
-          <animateMotion dur="6s" repeatCount="indefinite" path="M120,250 L200,250 L280,250 L360,250 L440,250 L500,250 L540,250 L580,250 L650,250 L730,250 L810,250 L880,250 L960,250 L1040,250" />
-        </circle>
-        
-        <!-- Secondary packets -->
-        <circle class="data-packet" r="5" fill="#EC4899">
-          <animateMotion dur="2s" repeatCount="indefinite" path="M730,220 L730,180" begin="2s" />
-        </circle>
-        <circle class="data-packet" r="5" fill="#EC4899">
-          <animateMotion dur="2s" repeatCount="indefinite" path="M730,280 L730,320" begin="2.5s" />
-        </circle>
+        <!-- PHASE 4: SORTIE (Green) -->
+        <g class="phase-group">
+          <!-- Checkpoint to Scan -->
+          <path class="connection-path" 
+                d="M780,190 L840,190" 
+                stroke="url(#grad-green)" 
+                stroke-width="4"
+                fill="none"
+                marker-end="url(#arrow-green)"
+                filter="url(#glow)" />
+          <circle class="packet" r="6" fill="#10B981">
+            <animateMotion dur="1.5s" repeatCount="indefinite" path="M780,190 L840,190" begin="1.8s" />
+          </circle>
+          
+          <!-- Scan to Result -->
+          <path class="connection-path" 
+                d="M900,190 L960,190" 
+                stroke="url(#grad-green)" 
+                stroke-width="4"
+                fill="none"
+                marker-end="url(#arrow-green)"
+                filter="url(#glow)" />
+          <circle class="packet" r="6" fill="#10B981">
+            <animateMotion dur="1.5s" repeatCount="indefinite" path="M900,190 L960,190" begin="2.1s" />
+          </circle>
+        </g>
       </svg>
       
-      <!-- Phase Labels -->
-      <div class="phase-labels">
-        <div class="phase-label phase-entry">
-          <span class="phase-num">1</span>
-          <span class="phase-text">ENTRÉE</span>
-        </div>
-        <div class="phase-label phase-register">
-          <span class="phase-num">2</span>
-          <span class="phase-text">ENREGISTREMENT</span>
-        </div>
-        <div class="phase-label phase-link">
-          <span class="phase-num">3</span>
-          <span class="phase-text">LIAISON</span>
-        </div>
-        <div class="phase-label phase-exit">
-          <span class="phase-num">4</span>
-          <span class="phase-text">SORTIE</span>
-        </div>
-      </div>
-      
-      <!-- Flow Nodes -->
-      <div class="nodes-container">
-        
-        <!-- PHASE 1: ENTRY -->
-        <div class="flow-node patient-node">
+      <!-- Nodes overlay -->
+      <div class="nodes-layer">
+        <!-- PHASE 1 -->
+        <div class="flow-node patient" style="left: 40px; top: 150px;">
           <div class="node-icon">👤</div>
           <div class="node-label">Patient</div>
-          <div class="node-time">Arrivée</div>
         </div>
         
-        <div class="flow-node fingerprint-node">
+        <div class="flow-node fingerprint" style="left: 155px; top: 150px;">
           <div class="node-icon">👆</div>
           <div class="node-label">Empreinte</div>
           <div class="node-time">&lt;1 sec</div>
-          <div class="scan-effect"></div>
+          <div class="scan-line"></div>
         </div>
         
-        <!-- PHASE 2: REGISTRATION -->
-        <div class="flow-node data-node">
-          <div class="node-icon">📋</div>
-          <div class="node-label">Données</div>
-          <div class="node-time">Photo, ID</div>
-        </div>
-        
-        <div class="flow-node database-node">
+        <!-- PHASE 2 -->
+        <div class="flow-node database" style="left: 275px; top: 150px;">
           <div class="node-icon">🗄️</div>
           <div class="node-label">Serveur</div>
-          <div class="node-time">HMS Local</div>
+          <div class="node-time">HMS</div>
           <div class="db-lights">
-            <span class="light"></span>
-            <span class="light"></span>
-            <span class="light"></span>
+            <span></span><span></span><span></span>
           </div>
         </div>
         
-        <!-- PHASE 3: LINKING -->
-        <div class="flow-node nfc-node">
+        <div class="flow-node nfc" style="left: 395px; top: 150px;">
           <div class="node-icon">📱</div>
           <div class="node-label">NFC</div>
           <div class="node-time">Bracelet</div>
-          <div class="pulse-ring blue"></div>
         </div>
         
-        <div class="flow-node mother-node">
+        <!-- PHASE 3 -->
+        <div class="flow-node mother" style="left: 530px; top: 60px;">
           <div class="node-icon">👩</div>
           <div class="node-label">Mère</div>
           <div class="node-id">#MOM</div>
-          <div class="pulse-ring pink"></div>
         </div>
         
-        <div class="flow-node baby-node">
+        <div class="flow-node baby" style="left: 530px; top: 240px;">
           <div class="node-icon">👶</div>
           <div class="node-label">Bébé</div>
           <div class="node-id">#BABY</div>
-          <div class="pulse-ring pink"></div>
         </div>
         
-        <div class="flow-node link-node">
-          <div class="node-icon">🔗</div>
-          <div class="node-label">Liaison</div>
-          <div class="node-time">Instantané</div>
-          <div class="link-animation">
-            <span class="link-dot"></span>
-            <span class="link-dot"></span>
-            <span class="link-dot"></span>
-          </div>
+        <div class="link-badge" style="left: 590px; top: 165px;">
+          <span>🔗</span>
+          <span>Liés</span>
         </div>
         
-        <!-- PHASE 4: EXIT -->
-        <div class="flow-node checkpoint-node">
+        <!-- PHASE 4 -->
+        <div class="flow-node checkpoint" style="left: 720px; top: 150px;">
           <div class="node-icon">🚪</div>
-          <div class="node-label">Contrôle</div>
-          <div class="node-time">Sortie</div>
+          <div class="node-label">Sortie</div>
+          <div class="node-time">Contrôle</div>
         </div>
         
-        <div class="flow-node verify-node">
-          <div class="node-icon">📱</div>
+        <div class="flow-node scan" style="left: 840px; top: 150px;">
+          <div class="node-icon">📲</div>
           <div class="node-label">Scan</div>
           <div class="node-time">&lt;10 sec</div>
         </div>
         
-        <div class="flow-node result-node success">
+        <div class="flow-node result success" style="left: 960px; top: 150px;">
           <div class="node-icon">✅</div>
           <div class="node-label">Autorisé</div>
           <div class="node-time">Sortie OK</div>
-          <div class="success-glow"></div>
-        </div>
-        
-      </div>
-      
-      <!-- Journey indicator -->
-      <div class="journey-bar">
-        <div class="journey-progress"></div>
-        <div class="journey-markers">
-          <span class="marker">Entrée</span>
-          <span class="marker">Enregistrement</span>
-          <span class="marker">Liaison</span>
-          <span class="marker">Sortie</span>
         </div>
       </div>
       
+      <!-- Phase indicators -->
+      <div class="phase-indicators">
+        <div class="phase purple">
+          <span class="num">1</span>
+          <span class="text">ENTRÉE</span>
+        </div>
+        <div class="phase blue">
+          <span class="num">2</span>
+          <span class="text">ENREGISTREMENT</span>
+        </div>
+        <div class="phase pink">
+          <span class="num">3</span>
+          <span class="text">LIAISON</span>
+        </div>
+        <div class="phase green">
+          <span class="num">4</span>
+          <span class="text">SORTIE</span>
+        </div>
+      </div>
+      
+      <!-- Legend -->
+      <div class="legend">
+        <div class="legend-item">
+          <span class="dot purple"></span>
+          <span>Identification</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot blue"></span>
+          <span>Enregistrement</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot pink"></span>
+          <span>Liaison mère-bébé</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot green"></span>
+          <span>Vérification sortie</span>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -224,158 +337,110 @@ onMounted(() => {
   overflow: hidden;
 }
 
-/* Background grid */
+/* Subtle grid */
 .complete-flow-slide::before {
   content: '';
   position: absolute;
   inset: 0;
   background-image: 
-    linear-gradient(rgba(16, 185, 129, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 185, 129, 0.02) 1px, transparent 1px);
-  background-size: 60px 60px;
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.03) 1px, transparent 0);
+  background-size: 40px 40px;
   pointer-events: none;
 }
 
 .title-section {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
   z-index: 10;
 }
 
 .tag {
   display: inline-flex;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  padding: 8px 16px;
+  padding: 6px 14px;
   border-radius: 100px;
   background: rgba(16, 185, 129, 0.15);
   color: var(--green);
   border: 1px solid rgba(16, 185, 129, 0.3);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 h2 {
-  font-size: 42px;
+  font-size: 36px;
   font-weight: 800;
   color: var(--white);
+  margin-bottom: 8px;
 }
 
 .highlight { color: var(--green); }
 
-/* Flow Diagram */
-.flow-diagram {
-  position: relative;
-  width: 100%;
-  max-width: 1200px;
-  height: 420px;
-  z-index: 1;
+.subtitle {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.5);
 }
 
-/* SVG Connections */
-.connections-svg {
+/* Flow Container */
+.flow-container {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  height: 380px;
+}
+
+/* SVG */
+.flow-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
-}
-
-.connection-line {
-  fill: none;
-  stroke-width: 3;
-  stroke-dasharray: 8 4;
-  opacity: 0.6;
-  animation: dash-flow 1s linear infinite;
-}
-
-@keyframes dash-flow {
-  to { stroke-dashoffset: -12; }
-}
-
-.data-packet {
-  filter: drop-shadow(0 0 10px currentColor);
-}
-
-.data-packet.journey {
-  filter: drop-shadow(0 0 15px currentColor);
-}
-
-/* Phase Labels */
-.phase-labels {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-around;
-  padding: 0 60px;
-  z-index: 5;
-}
-
-.phase-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
-  background: rgba(0, 0, 0, 0.4);
-  border-radius: 100px;
-  backdrop-filter: blur(10px);
-}
-
-.phase-num {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.phase-entry .phase-num { background: #8B5CF6; color: white; }
-.phase-register .phase-num { background: #3B82F6; color: white; }
-.phase-link .phase-num { background: #EC4899; color: white; }
-.phase-exit .phase-num { background: #10B981; color: white; }
-
-.phase-text {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-/* Nodes Container */
-.nodes-container {
-  position: absolute;
-  inset: 0;
   z-index: 1;
 }
 
-/* Flow Nodes */
+.connection-path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.packet {
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+.link-packet {
+  opacity: 0.8;
+}
+
+/* Nodes Layer */
+.nodes-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
 .flow-node {
   position: absolute;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 14px;
+  background: rgba(15, 23, 42, 0.9);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
   transition: all 0.3s ease;
-  z-index: 1;
+  min-width: 70px;
 }
 
 .flow-node:hover {
-  transform: scale(1.1);
-  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 .node-icon {
-  font-size: 28px;
+  font-size: 26px;
   margin-bottom: 4px;
 }
 
@@ -385,195 +450,193 @@ h2 {
   color: var(--white);
 }
 
-.node-time {
+.node-time, .node-id {
   font-size: 9px;
   color: rgba(255, 255, 255, 0.5);
 }
 
-.node-id {
-  font-size: 8px;
-  font-family: monospace;
-  color: rgba(255, 255, 255, 0.4);
+/* Specific node styles */
+.flow-node.fingerprint {
+  border-color: rgba(139, 92, 246, 0.5);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
 }
 
-/* Node Positions */
-.patient-node { top: 200px; left: 60px; }
-.fingerprint-node { 
-  top: 200px; 
-  left: 160px; 
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(139, 92, 246, 0.1) 100%);
-  border-color: rgba(139, 92, 246, 0.3);
-}
-.data-node { top: 200px; left: 280px; }
-.database-node { 
-  top: 200px; 
-  left: 400px;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.1) 100%);
-  border-color: rgba(59, 130, 246, 0.3);
-}
-.nfc-node { top: 200px; left: 520px; }
-.mother-node { top: 100px; left: 620px; }
-.baby-node { top: 300px; left: 620px; }
-.link-node { 
-  top: 200px; 
-  left: 720px;
-  background: linear-gradient(135deg, rgba(236, 72, 153, 0.2) 0%, rgba(236, 72, 153, 0.1) 100%);
-  border-color: rgba(236, 72, 153, 0.3);
-}
-.checkpoint-node { top: 200px; left: 840px; }
-.verify-node { top: 200px; left: 940px; }
-.result-node { 
-  top: 200px; 
-  left: 1060px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.3) 0%, rgba(16, 185, 129, 0.15) 100%);
-  border-color: rgba(16, 185, 129, 0.5);
+.flow-node.database {
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
 }
 
-/* Scan Effect */
-.scan-effect {
+.flow-node.mother, .flow-node.baby {
+  border-color: rgba(236, 72, 153, 0.5);
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.2);
+}
+
+.flow-node.result.success {
+  border-color: rgba(16, 185, 129, 0.6);
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+  background: rgba(16, 185, 129, 0.15);
+}
+
+/* Scan line animation on fingerprint */
+.scan-line {
   position: absolute;
-  inset: -4px;
-  border-radius: 20px;
-  border: 2px solid #8B5CF6;
-  opacity: 0;
-  animation: scan-pulse 2s ease-out infinite;
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #8B5CF6, transparent);
+  animation: scan 1.5s ease-in-out infinite;
 }
 
-@keyframes scan-pulse {
-  0% { opacity: 0.8; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.3); }
+@keyframes scan {
+  0%, 100% { top: 20%; opacity: 0; }
+  50% { top: 70%; opacity: 1; }
 }
 
-/* Database Lights */
+/* Database lights */
 .db-lights {
   display: flex;
-  gap: 4px;
+  gap: 3px;
   margin-top: 4px;
 }
 
-.db-lights .light {
-  width: 6px;
-  height: 6px;
+.db-lights span {
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--green);
   animation: blink 1s ease-in-out infinite;
 }
 
-.db-lights .light:nth-child(2) { animation-delay: 0.2s; }
-.db-lights .light:nth-child(3) { animation-delay: 0.4s; background: var(--blue-light); }
+.db-lights span:nth-child(2) { animation-delay: 0.2s; }
+.db-lights span:nth-child(3) { animation-delay: 0.4s; background: var(--blue-light); }
 
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.3; }
 }
 
-/* Pulse Rings */
-.pulse-ring {
+/* Link badge */
+.link-badge {
   position: absolute;
-  inset: -8px;
-  border-radius: 20px;
-  border: 2px solid;
-  opacity: 0;
-  animation: pulse-out 2s ease-out infinite;
-}
-
-.pulse-ring.blue { border-color: var(--blue-light); }
-.pulse-ring.pink { border-color: #EC4899; }
-
-@keyframes pulse-out {
-  0% { opacity: 0.6; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.4); }
-}
-
-/* Link Animation */
-.link-animation {
   display: flex;
-  gap: 4px;
-  margin-top: 4px;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 12px;
+  background: rgba(236, 72, 153, 0.2);
+  border: 1px solid rgba(236, 72, 153, 0.4);
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #F472B6;
+  animation: pulse-badge 2s ease-in-out infinite;
 }
 
-.link-dot {
-  width: 6px;
-  height: 6px;
+.link-badge span:first-child {
+  font-size: 16px;
+}
+
+@keyframes pulse-badge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Phase indicators */
+.phase-indicators {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  z-index: 3;
+  padding: 0 40px;
+}
+
+.phase {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 100px;
+  backdrop-filter: blur(10px);
+}
+
+.phase .num {
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: #EC4899;
-  animation: link-pulse 1s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: white;
 }
 
-.link-dot:nth-child(2) { animation-delay: 0.2s; }
-.link-dot:nth-child(3) { animation-delay: 0.4s; }
+.phase.purple .num { background: #8B5CF6; }
+.phase.blue .num { background: #3B82F6; }
+.phase.pink .num { background: #EC4899; }
+.phase.green .num { background: #10B981; }
 
-@keyframes link-pulse {
-  0%, 100% { transform: scale(1); opacity: 0.5; }
-  50% { transform: scale(1.5); opacity: 1; }
+.phase .text {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.7);
 }
 
-/* Success Glow */
-.success-glow {
+/* Legend */
+.legend {
   position: absolute;
-  inset: -15px;
-  border-radius: 24px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.3) 0%, transparent 70%);
-  animation: success-pulse 2s ease-in-out infinite;
-}
-
-@keyframes success-pulse {
-  0%, 100% { opacity: 0.5; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.1); }
-}
-
-/* Journey Bar */
-.journey-bar {
-  position: absolute;
-  bottom: 20px;
+  bottom: -10px;
   left: 50%;
   transform: translateX(-50%);
-  width: 80%;
-  max-width: 800px;
-}
-
-.journey-progress {
-  height: 4px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 2px;
-  overflow: hidden;
-  position: relative;
-}
-
-.journey-progress::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, #8B5CF6 0%, #3B82F6 33%, #EC4899 66%, #10B981 100%);
-  animation: journey-flow 6s linear infinite;
-}
-
-@keyframes journey-flow {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-.journey-markers {
   display: flex;
-  justify-content: space-between;
-  margin-top: 8px;
+  gap: 24px;
+  padding: 10px 20px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 100px;
+  backdrop-filter: blur(10px);
+  z-index: 3;
 }
 
-.marker {
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.5);
-  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
 }
 
+.legend-item .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot.purple { background: #8B5CF6; box-shadow: 0 0 8px #8B5CF6; }
+.dot.blue { background: #3B82F6; box-shadow: 0 0 8px #3B82F6; }
+.dot.pink { background: #EC4899; box-shadow: 0 0 8px #EC4899; }
+.dot.green { background: #10B981; box-shadow: 0 0 8px #10B981; }
+
+/* Responsive */
 @media (max-width: 1200px) {
-  .flow-diagram {
-    transform: scale(0.8);
+  .flow-container {
+    transform: scale(0.85);
     transform-origin: center;
   }
   
-  h2 { font-size: 32px; }
+  h2 { font-size: 28px; }
+}
+
+@media (max-width: 900px) {
+  .flow-container {
+    transform: scale(0.7);
+  }
+  
+  .phase-indicators, .legend {
+    transform: scale(0.9);
+  }
 }
 </style>
