@@ -12,12 +12,10 @@ import HowItWorks1 from './components/slides/HowItWorks1.vue'
 import HowItWorks2 from './components/slides/HowItWorks2.vue'
 import HowItWorks3 from './components/slides/HowItWorks3.vue'
 import Scenarios from './components/slides/Scenarios.vue'
-import Features from './components/slides/Features.vue'
 import Security from './components/slides/Security.vue'
 import Benefits from './components/slides/Benefits.vue'
 import Timeline from './components/slides/Timeline.vue'
 import Budget from './components/slides/Budget.vue'
-import Proof from './components/slides/Proof.vue'
 import Contact from './components/slides/Contact.vue'
 
 const slides = [
@@ -30,12 +28,10 @@ const slides = [
   HowItWorks2,
   HowItWorks3,
   Scenarios,
-  Features,
   Security,
   Benefits,
   Timeline,
   Budget,
-  Proof,
   Contact
 ]
 
