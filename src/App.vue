@@ -210,6 +210,9 @@ body {
 .slide-container {
   width: 100%;
   height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Progress bar */
@@ -311,11 +314,16 @@ body {
 
 /* Mobile Responsive */
 @media (max-width: 768px) {
+  .slide-container {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
   .slide-counter {
-    top: 12px;
-    right: 12px;
-    font-size: 12px;
-    padding: 6px 12px;
+    top: 8px;
+    right: 8px;
+    font-size: 10px;
+    padding: 4px 10px;
   }
   
   .nav-hint {
@@ -323,8 +331,11 @@ body {
   }
   
   .nav-dots {
-    bottom: 16px;
-    gap: 6px;
+    bottom: 10px;
+    gap: 4px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 8px 12px;
+    border-radius: 20px;
   }
   
   .nav-dot {
@@ -333,30 +344,41 @@ body {
   }
   
   .nav-dot.active {
-    width: 18px;
+    width: 16px;
   }
 }
 
 /* Slide base mobile styles */
 @media (max-width: 768px) {
   .slide {
-    padding: 20px !important;
+    min-height: 100vh;
+    height: auto !important;
+    padding: 60px 16px 80px 16px !important;
+    overflow: visible !important;
   }
   
   .slide h1 {
-    font-size: 28px !important;
+    font-size: 24px !important;
+    line-height: 1.2 !important;
   }
   
   .slide h2 {
-    font-size: 24px !important;
+    font-size: 20px !important;
+    line-height: 1.3 !important;
   }
   
   .slide h3 {
-    font-size: 18px !important;
+    font-size: 16px !important;
   }
   
   .slide p {
-    font-size: 14px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+  
+  .slide .tag {
+    font-size: 9px !important;
+    padding: 4px 10px !important;
   }
 }
 </style>

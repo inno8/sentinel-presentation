@@ -313,5 +313,96 @@ h2 {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+@media (max-width: 768px) {
+  .chu-slide {
+    padding: 60px 16px 80px;
+    min-height: 100vh;
+    height: auto;
+  }
+  
+  .slide-header {
+    margin-bottom: 20px;
+  }
+  
+  .logo-icon {
+    font-size: 20px;
+  }
+  
+  .logo-text {
+    font-size: 14px;
+  }
+  
+  .title-section {
+    margin-bottom: 30px;
+  }
+  
+  h2 {
+    font-size: 24px !important;
+    margin-bottom: 8px;
+  }
+  
+  .subtitle {
+    font-size: 13px;
+  }
+  
+  .stats-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  
+  .stat-box {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  
+  .stat-header {
+    margin-bottom: 8px;
+  }
+  
+  .stat-icon {
+    font-size: 16px;
+  }
+  
+  .stat-title {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  
+  .stat-number {
+    font-size: 36px;
+    margin-bottom: 4px;
+  }
+  
+  .stat-unit {
+    font-size: 11px;
+  }
+  
+  .problems-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .problem-card {
+    padding: 14px;
+    border-radius: 12px;
+    gap: 12px;
+  }
+  
+  .problem-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  
+  .problem-text strong {
+    font-size: 13px;
+  }
+  
+  .problem-text span {
+    font-size: 11px;
+  }
+}
 </style>
 

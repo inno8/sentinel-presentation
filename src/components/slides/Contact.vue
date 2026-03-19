@@ -285,5 +285,112 @@ onMounted(() => {
   
   .faq-section h2 { font-size: 32px; }
 }
+
+@media (max-width: 768px) {
+  .contact-slide {
+    padding: 60px 16px 80px;
+    min-height: 100vh;
+    height: auto;
+  }
+  
+  .content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .faq-section h2 {
+    font-size: 22px !important;
+    margin-bottom: 20px;
+  }
+  
+  .faq-list {
+    gap: 12px;
+  }
+  
+  .faq-item {
+    padding: 14px;
+    border-radius: 14px;
+  }
+  
+  .faq-question {
+    margin-bottom: 10px;
+    gap: 10px;
+  }
+  
+  .faq-answer {
+    gap: 10px;
+  }
+  
+  .q-icon, .a-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+    border-radius: 6px;
+  }
+  
+  .faq-question span:last-child {
+    font-size: 13px;
+  }
+  
+  .faq-answer span:last-child {
+    font-size: 12px;
+  }
+  
+  .contact-card {
+    padding: 20px;
+    border-radius: 18px;
+  }
+  
+  .contact-card h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .contact-info {
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  
+  .contact-item {
+    gap: 12px;
+  }
+  
+  .contact-icon {
+    font-size: 22px;
+  }
+  
+  .contact-text .label {
+    font-size: 10px;
+  }
+  
+  .contact-text .value {
+    font-size: 14px;
+  }
+  
+  .thank-you {
+    padding: 16px;
+    border-radius: 12px;
+  }
+  
+  .heart {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  
+  .thank-you p {
+    font-size: 13px;
+  }
+  
+  .footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 16px;
+    font-size: 10px;
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+  }
+}
 </style>
 

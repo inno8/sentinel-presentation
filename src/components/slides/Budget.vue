@@ -527,36 +527,43 @@ h2 {
 
 @media (max-width: 768px) {
   .budget-slide {
-    padding: 20px;
-    overflow-y: auto;
+    padding: 60px 16px 80px;
+    min-height: 100vh;
+    height: auto;
   }
   
   .title-section {
-    margin-bottom: 15px;
+    margin-bottom: 12px;
   }
   
   h2 {
-    font-size: 24px !important;
+    font-size: 22px !important;
   }
   
   .subtitle {
-    font-size: 12px;
+    font-size: 11px;
   }
   
   .total-card {
-    padding: 15px 20px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+  
+  .total-price {
+    gap: 4px;
   }
   
   .amount {
-    font-size: 42px;
+    font-size: 48px;
   }
   
   .currency {
-    font-size: 24px;
+    font-size: 28px;
   }
   
   .total-label {
     font-size: 12px;
+    margin-top: 4px;
   }
   
   .main-grid {
@@ -567,19 +574,30 @@ h2 {
   .breakdown-section,
   .annual-section {
     padding: 12px;
+    border-radius: 12px;
   }
   
   .breakdown-section h3 {
     font-size: 10px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  
+  .breakdown-list {
+    gap: 4px;
   }
   
   .column-header {
     padding: 6px 8px;
+    gap: 6px;
+    border-radius: 6px;
+  }
+  
+  .column-icon {
+    font-size: 12px;
   }
   
   .column-title {
-    font-size: 10px;
+    font-size: 9px;
   }
   
   .column-total {
@@ -590,20 +608,43 @@ h2 {
     padding: 4px 8px;
   }
   
-  .item-name, .item-price {
+  .item-name {
     font-size: 9px;
   }
   
+  .item-price {
+    font-size: 9px;
+  }
+  
+  .annual-header {
+    margin-bottom: 10px;
+  }
+  
+  .annual-icon {
+    font-size: 16px;
+  }
+  
+  .annual-title {
+    font-size: 11px;
+  }
+  
+  .annual-badge {
+    font-size: 7px;
+    padding: 2px 6px;
+  }
+  
   .annual-list {
-    gap: 6px;
+    gap: 8px;
   }
   
   .annual-item {
-    padding: 8px 10px;
+    padding: 10px;
+    gap: 10px;
+    border-radius: 8px;
   }
   
   .annual-item .item-icon {
-    font-size: 16px;
+    font-size: 18px;
   }
   
   .annual-item .item-label {
@@ -615,14 +656,27 @@ h2 {
   }
   
   .annual-item .item-cost {
-    font-size: 12px;
+    font-size: 13px;
+  }
+  
+  .annual-item .item-cost.included {
+    font-size: 10px;
   }
   
   .annual-total-box {
     padding: 10px;
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
+    flex-direction: row;
+    justify-content: space-between;
+    border-radius: 8px;
+    margin-top: 8px;
+  }
+  
+  .annual-total-box .total-note {
+    font-size: 9px;
+  }
+  
+  .annual-total-box .total-label {
+    font-size: 10px;
   }
   
   .annual-total-box .total-amount {
@@ -632,6 +686,8 @@ h2 {
   .warranty-note {
     font-size: 8px;
     padding: 8px;
+    margin-top: 8px;
+    border-radius: 6px;
   }
 }
 </style>

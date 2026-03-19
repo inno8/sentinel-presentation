@@ -244,5 +244,74 @@ h1 {
     transform: translateX(50%);
   }
 }
+
+@media (max-width: 768px) {
+  .hero-slide {
+    padding: 60px 20px 80px;
+    min-height: 100vh;
+    height: auto;
+  }
+  
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    text-align: center;
+  }
+  
+  .hero-text {
+    gap: 16px;
+  }
+  
+  .tag {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  
+  h1 {
+    font-size: 32px !important;
+    line-height: 1.2;
+  }
+  
+  .subtitle {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 auto;
+  }
+  
+  .cta-row {
+    margin-top: 10px;
+  }
+  
+  .cta-hint {
+    font-size: 13px;
+  }
+  
+  .arrow {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .hero-image {
+    max-width: 100%;
+    border-radius: 16px;
+  }
+  
+  .floating-badge {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    transform: none;
+    margin: 20px auto 0;
+    padding: 12px 20px;
+  }
+  
+  .badge-icon {
+    font-size: 20px;
+  }
+  
+  .badge-text {
+    font-size: 12px;
+  }
+}
 </style>
 

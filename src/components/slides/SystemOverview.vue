@@ -747,12 +747,13 @@ h2 {
 
 @media (max-width: 768px) {
   .system-overview-slide {
-    padding: 15px;
-    overflow-y: auto;
+    padding: 60px 16px 80px;
+    min-height: 100vh;
+    height: auto;
   }
   
   .title-section {
-    margin-bottom: 10px;
+    margin-bottom: 20px;
   }
   
   .logo-mark {
@@ -765,7 +766,7 @@ h2 {
   }
   
   .logo-text {
-    font-size: 14px;
+    font-size: 12px;
     letter-spacing: 2px;
   }
   
@@ -775,28 +776,171 @@ h2 {
   }
   
   .subtitle {
-    font-size: 10px;
+    font-size: 9px;
     letter-spacing: 0;
   }
   
+  /* Hide complex diagram on mobile, show simplified version */
   .system-diagram {
-    transform: scale(0.45);
-    transform-origin: center top;
-    margin-top: -50px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
   }
   
   .connections-svg {
     display: none;
   }
   
-  .apps-row {
+  .hardware-column,
+  .modules-column {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+  }
+  
+  .hardware-column {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  
+  .column-header {
+    grid-column: 1 / -1;
+    font-size: 8px;
+    margin-bottom: 0;
+  }
+  
+  .hardware-item {
+    padding: 8px 10px;
+    border-radius: 10px;
+    gap: 8px;
+  }
+  
+  .hw-icon {
+    font-size: 18px;
+  }
+  
+  .hw-name {
+    font-size: 9px;
+  }
+  
+  .hw-count {
+    font-size: 8px;
+  }
+  
+  .modules-column {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
+  }
+  
+  .module-card {
+    padding: 10px;
+    border-radius: 12px;
+  }
+  
+  .module-icon {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  
+  .module-content h4 {
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+  
+  .module-content ul {
+    display: none;
+  }
+  
+  .module-status {
+    margin-top: 6px;
+    padding-top: 6px;
+    font-size: 8px;
+  }
+  
+  .status-dot {
+    width: 5px;
+    height: 5px;
+  }
+  
+  .software-hub {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 15px auto;
+  }
+  
+  .hub-glow {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .hub-ring.ring-outer {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .hub-ring.ring-inner {
+    width: 90px;
+    height: 90px;
+  }
+  
+  .hub-core {
+    width: 80px;
+    height: 80px;
+    padding: 15px;
+  }
+  
+  .hub-logo {
+    font-size: 24px;
+  }
+  
+  .hub-name {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  
+  .hub-version {
+    font-size: 7px;
+  }
+  
+  .hub-stats {
+    padding: 8px 14px;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  
+  .stat-value {
+    font-size: 11px;
+  }
+  
+  .stat-label {
+    font-size: 6px;
+  }
+  
+  .stat-divider {
+    height: 18px;
+  }
+  
+  .apps-row {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 15px;
   }
   
   .app-item {
-    padding: 8px 12px;
+    padding: 10px 8px;
+    border-radius: 10px;
   }
   
   .app-icon {
@@ -804,11 +948,11 @@ h2 {
   }
   
   .app-name {
-    font-size: 9px;
+    font-size: 8px;
   }
   
   .app-desc {
-    font-size: 7px;
+    display: none;
   }
 }
 </style>

@@ -361,5 +361,124 @@ h2 {
   .compliance-section { text-align: left; }
   .compliance-grid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 768px) {
+  .security-slide {
+    padding: 60px 16px 80px;
+    min-height: 100vh;
+    height: auto;
+  }
+  
+  .content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 100%;
+  }
+  
+  .shield-visual {
+    display: none;
+  }
+  
+  .text-content {
+    gap: 16px;
+  }
+  
+  .tag {
+    font-size: 9px;
+    padding: 5px 12px;
+  }
+  
+  h2 {
+    font-size: 22px !important;
+    line-height: 1.3;
+  }
+  
+  .security-features {
+    gap: 10px;
+  }
+  
+  .security-item {
+    padding: 14px;
+    gap: 12px;
+    border-radius: 12px;
+  }
+  
+  .security-item:hover {
+    transform: none;
+  }
+  
+  .item-icon {
+    font-size: 24px;
+  }
+  
+  .item-content strong {
+    font-size: 14px;
+  }
+  
+  .item-content span {
+    font-size: 11px;
+  }
+  
+  .guarantee-box {
+    padding: 14px;
+    gap: 12px;
+    border-radius: 12px;
+    margin-top: 10px;
+  }
+  
+  .guarantee-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+  
+  .guarantee-text strong {
+    font-size: 13px;
+  }
+  
+  .guarantee-text span {
+    font-size: 11px;
+  }
+  
+  .compliance-section {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 12px;
+  }
+  
+  .compliance-header {
+    margin-bottom: 12px;
+  }
+  
+  .compliance-icon {
+    font-size: 18px;
+  }
+  
+  .compliance-title {
+    font-size: 11px;
+  }
+  
+  .compliance-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .compliance-item {
+    padding: 10px;
+    gap: 8px;
+  }
+  
+  .flag {
+    font-size: 18px;
+  }
+  
+  .compliance-info strong {
+    font-size: 11px;
+  }
+  
+  .compliance-info span {
+    font-size: 9px;
+  }
+}
 </style>
 
