@@ -197,17 +197,32 @@ onMounted(() => {
             <animateMotion dur="1.5s" repeatCount="indefinite" path="M780,190 L840,190" begin="1.8s" />
           </circle>
           
-          <!-- Scan to Result -->
+          <!-- Scan to Result (Success) -->
           <path class="connection-path" 
-                d="M900,190 L960,190" 
+                d="M900,180 L960,140" 
                 stroke="url(#grad-green)" 
                 stroke-width="4"
                 fill="none"
                 marker-end="url(#arrow-green)"
                 filter="url(#glow)" />
           <circle class="packet" r="6" fill="#10B981">
-            <animateMotion dur="1.5s" repeatCount="indefinite" path="M900,190 L960,190" begin="2.1s" />
+            <animateMotion dur="1.5s" repeatCount="indefinite" path="M900,180 L960,140" begin="2.1s" />
           </circle>
+          
+          <!-- Bypass/No Scan to Alarm (Red path) -->
+          <path class="connection-path alarm-path" 
+                d="M780,210 Q870,280 960,240" 
+                stroke="#EF4444" 
+                stroke-width="4"
+                stroke-dasharray="12 6"
+                fill="none"
+                filter="url(#glow)" />
+          <circle class="packet alarm-packet" r="6" fill="#EF4444">
+            <animateMotion dur="2s" repeatCount="indefinite" path="M780,210 Q870,280 960,240" begin="3s" />
+          </circle>
+          
+          <!-- Bypass warning label -->
+          <text x="850" y="285" fill="#EF4444" font-size="10" font-weight="700" text-anchor="middle">SANS SCAN</text>
         </g>
       </svg>
       
@@ -230,7 +245,7 @@ onMounted(() => {
         <div class="flow-node database" style="left: 275px; top: 150px;">
           <div class="node-icon">🗄️</div>
           <div class="node-label">Serveur</div>
-          <div class="node-time">HMS</div>
+          <div class="node-time">Sentinel</div>
           <div class="db-lights">
             <span></span><span></span><span></span>
           </div>
@@ -273,10 +288,18 @@ onMounted(() => {
           <div class="node-time">&lt;10 sec</div>
         </div>
         
-        <div class="flow-node result success" style="left: 960px; top: 150px;">
+        <div class="flow-node result success" style="left: 960px; top: 110px;">
           <div class="node-icon">✅</div>
           <div class="node-label">Autorisé</div>
           <div class="node-time">Sortie OK</div>
+        </div>
+        
+        <!-- Alarm State - Exit without scan -->
+        <div class="flow-node result alarm" style="left: 960px; top: 210px;">
+          <div class="node-icon">🚨</div>
+          <div class="node-label">ALARME</div>
+          <div class="node-time">Sortie non-autorisée</div>
+          <div class="alarm-pulse"></div>
         </div>
       </div>
       
@@ -316,7 +339,11 @@ onMounted(() => {
         </div>
         <div class="legend-item">
           <span class="dot green"></span>
-          <span>Vérification sortie</span>
+          <span>Sortie autorisée</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot red"></span>
+          <span>Alarme (sans scan)</span>
         </div>
       </div>
     </div>
@@ -412,6 +439,20 @@ h2 {
   opacity: 0.8;
 }
 
+.alarm-path {
+  animation: alarm-dash 0.5s linear infinite;
+}
+
+@keyframes alarm-dash {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.alarm-packet {
+  filter: drop-shadow(0 0 12px #EF4444);
+}
+
 /* Nodes Layer */
 .nodes-layer {
   position: absolute;
@@ -475,6 +516,37 @@ h2 {
   border-color: rgba(16, 185, 129, 0.6);
   box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
   background: rgba(16, 185, 129, 0.15);
+}
+
+.flow-node.result.alarm {
+  border-color: rgba(239, 68, 68, 0.8);
+  box-shadow: 0 0 40px rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.2);
+  animation: alarm-flash 1s ease-in-out infinite;
+}
+
+@keyframes alarm-flash {
+  0%, 100% { 
+    box-shadow: 0 0 40px rgba(239, 68, 68, 0.5);
+    border-color: rgba(239, 68, 68, 0.8);
+  }
+  50% { 
+    box-shadow: 0 0 60px rgba(239, 68, 68, 0.8);
+    border-color: rgba(239, 68, 68, 1);
+  }
+}
+
+.alarm-pulse {
+  position: absolute;
+  inset: -20px;
+  border-radius: 24px;
+  border: 3px solid #EF4444;
+  animation: alarm-pulse-ring 1.5s ease-out infinite;
+}
+
+@keyframes alarm-pulse-ring {
+  0% { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.5); }
 }
 
 /* Scan line animation on fingerprint */
@@ -619,6 +691,12 @@ h2 {
 .dot.blue { background: #3B82F6; box-shadow: 0 0 8px #3B82F6; }
 .dot.pink { background: #EC4899; box-shadow: 0 0 8px #EC4899; }
 .dot.green { background: #10B981; box-shadow: 0 0 8px #10B981; }
+.dot.red { background: #EF4444; box-shadow: 0 0 8px #EF4444; animation: dot-flash 1s ease-in-out infinite; }
+
+@keyframes dot-flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
 
 /* Responsive */
 @media (max-width: 1200px) {
@@ -640,3 +718,4 @@ h2 {
   }
 }
 </style>
+

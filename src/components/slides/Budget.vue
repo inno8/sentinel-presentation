@@ -8,18 +8,18 @@ onMounted(() => {
     { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }
   )
   
-  gsap.fromTo('.budget-card',
-    { opacity: 0, y: 40, scale: 0.9 },
-    { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.15, ease: 'back.out(1.7)', delay: 0.3 }
+  gsap.fromTo('.total-card',
+    { opacity: 0, scale: 0.9 },
+    { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.7)', delay: 0.3 }
   )
   
-  gsap.fromTo('.includes-item',
-    { opacity: 0, x: -20 },
-    { opacity: 1, x: 0, duration: 0.3, stagger: 0.08, ease: 'power3.out', delay: 0.6 }
+  gsap.fromTo('.breakdown-item',
+    { opacity: 0, x: -30 },
+    { opacity: 1, x: 0, duration: 0.4, stagger: 0.08, ease: 'power3.out', delay: 0.5 }
   )
   
-  gsap.fromTo('.roi-section',
-    { opacity: 0, y: 30 },
+  gsap.fromTo('.annual-note',
+    { opacity: 0, y: 20 },
     { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', delay: 1 }
   )
 })
@@ -29,134 +29,154 @@ onMounted(() => {
   <div class="slide budget-slide">
     <div class="title-section">
       <span class="tag">INVESTISSEMENT</span>
-      <h2>Solution <span class="highlight">complète</span></h2>
-      <p class="subtitle">Tout inclus, pas de frais cachés</p>
+      <h2>Coût <span class="highlight">Total</span></h2>
+      <p class="subtitle">Grand hôpital (300+ lits, 4 sorties sécurisées)</p>
     </div>
     
     <div class="content-wrapper">
-      <!-- Main Price Card -->
-      <div class="price-section">
-        <div class="budget-card main-card">
-          <div class="card-header">
-            <span class="card-badge">HÔPITAL MOYEN</span>
-            <span class="card-spec">100-300 lits • ~2000 naissances/an</span>
-          </div>
-          
-          <div class="price-display">
-            <span class="currency">€</span>
-            <span class="amount">11,000</span>
-            <span class="period">installation complète</span>
-          </div>
-          
-          <div class="includes-list">
-            <div class="includes-section">
-              <h4>🖥️ Infrastructure</h4>
-              <div class="includes-item">
-                <span class="check">✓</span>
-                <span>Serveur sécurisé (4h autonomie)</span>
-              </div>
-              <div class="includes-item">
-                <span class="check">✓</span>
-                <span>Réseau WiFi dédié</span>
-              </div>
-              <div class="includes-item">
-                <span class="check">✓</span>
-                <span>Onduleur (UPS)</span>
-              </div>
-            </div>
-            
-            <div class="includes-section">
-              <h4>📱 Équipements</h4>
-              <div class="includes-item">
-                <span class="check">✓</span>
-                <span>6 scanners d'empreintes</span>
-              </div>
-              <div class="includes-item">
-                <span class="check">✓</span>
-                <span>4 lecteurs NFC</span>
-              </div>
-              <div class="includes-item">
-                <span class="check">✓</span>
-                <span>700 bracelets (mère + bébé)</span>
-              </div>
-            </div>
-            
-            <div class="includes-section">
-              <h4>💻 Logiciels & Services</h4>
-              <div class="includes-item">
-                <span class="check">✓</span>
-                <span>Applications bureau + mobile</span>
-              </div>
-              <div class="includes-item">
-                <span class="check">✓</span>
-                <span>Installation sur site</span>
-              </div>
-              <div class="includes-item">
-                <span class="check">✓</span>
-                <span>Formation du personnel (3 jours)</span>
-              </div>
-              <div class="includes-item">
-                <span class="check">✓</span>
-                <span>Support 1 an inclus</span>
-              </div>
-            </div>
-          </div>
-          
-          <div class="hospital-provides">
-            <span class="provides-label">L'hôpital fournit:</span>
-            <span class="provides-items">Ordinateurs (4x) • Téléphones NFC (7x)</span>
-          </div>
+      <!-- Total Price Card -->
+      <div class="total-card">
+        <div class="total-price">
+          <span class="currency">€</span>
+          <span class="amount">16,000</span>
         </div>
-        
-        <!-- Side Cards -->
-        <div class="side-cards">
-          <div class="budget-card small-card">
-            <div class="card-badge small">PETIT HÔPITAL</div>
-            <div class="small-price">
-              <span class="currency">€</span>
-              <span class="amount">8,000</span>
-            </div>
-            <span class="card-spec">&lt;100 lits</span>
-          </div>
-          
-          <div class="budget-card small-card">
-            <div class="card-badge small">GRAND HÔPITAL</div>
-            <div class="small-price">
-              <span class="currency">€</span>
-              <span class="amount">15,000</span>
-            </div>
-            <span class="card-spec">300+ lits</span>
-          </div>
-          
-          <div class="budget-card small-card annual">
-            <div class="card-badge small">ANNUEL</div>
-            <div class="small-price">
-              <span class="currency">€</span>
-              <span class="amount">1,000</span>
-              <span class="per-year">/an</span>
-            </div>
-            <span class="card-spec">Après année 1</span>
-          </div>
-        </div>
+        <div class="total-label">Installation complète</div>
       </div>
       
-      <!-- ROI Section -->
-      <div class="roi-section">
-        <div class="roi-card">
-          <div class="roi-icon">💰</div>
-          <div class="roi-content">
-            <span class="roi-title">Retour sur investissement</span>
-            <span class="roi-text">Coût d'UN incident de vol: <strong>€20,000 - €90,000</strong></span>
-            <span class="roi-highlight">HMS se rentabilise avec 1 incident évité</span>
+      <!-- Main Content Grid: Breakdown + AMC side by side -->
+      <div class="main-grid">
+        <!-- Cost Breakdown -->
+        <div class="breakdown-section">
+          <h3>Détail des coûts</h3>
+          
+          <div class="breakdown-list">
+            <div class="column-header">
+              <span class="column-icon">🔧</span>
+              <span class="column-title">Matériel</span>
+              <span class="column-total">€6,825</span>
+            </div>
+            
+            <div class="breakdown-item">
+              <span class="item-name">Serveur + Stockage</span>
+              <span class="item-price">€1,680</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="item-name">Onduleur (UPS) + Protection</span>
+              <span class="item-price">€400</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="item-name">Réseau WiFi + Switch + Router</span>
+              <span class="item-price">€425</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="item-name">Scanners empreintes (8x)</span>
+              <span class="item-price">€720</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="item-name">Lecteurs NFC (6x)</span>
+              <span class="item-price">€250</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="item-name">Bracelets NFC (1000x)</span>
+              <span class="item-price">€1,300</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="item-name">Armoire serveur + Backup</span>
+              <span class="item-price">€260</span>
+            </div>
+            <div class="breakdown-item highlight">
+              <span class="item-name">🚪 Sécurité Sorties (4 portes)</span>
+              <span class="item-price">€1,580</span>
+            </div>
+            
+            <div class="column-header" style="margin-top: 10px;">
+              <span class="column-icon">💻</span>
+              <span class="column-title">Logiciels & Services</span>
+              <span class="column-total">€6,600</span>
+            </div>
+            
+            <div class="breakdown-item">
+              <span class="item-name">Licence Sentinel (perpétuelle)</span>
+              <span class="item-price">€4,000</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="item-name">Installation & Configuration</span>
+              <span class="item-price">€1,200</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="item-name">Formation personnel (3 jours)</span>
+              <span class="item-price">€800</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="item-name">Support 1ère année inclus</span>
+              <span class="item-price">€600</span>
+            </div>
+            
+            <div class="column-header subtotal" style="margin-top: 10px;">
+              <span class="column-icon">📦</span>
+              <span class="column-title">Contingence (~20%)</span>
+              <span class="column-total">€2,575</span>
+            </div>
           </div>
         </div>
         
-        <div class="roi-card">
-          <div class="roi-icon">📊</div>
-          <div class="roi-content">
-            <span class="roi-title">Zéro frais cloud</span>
-            <span class="roi-text">Systèmes cloud: <strong>€50-200/mois</strong> = €600-2400/an</span>
-            <span class="roi-highlight">HMS local: €0/mois de frais internet</span>
+        <!-- Annual Maintenance Contract -->
+        <div class="annual-section">
+          <div class="annual-header">
+            <span class="annual-icon">📅</span>
+            <span class="annual-title">Maintenance Annuelle (AMC)</span>
+            <span class="annual-badge">OBLIGATOIRE</span>
+          </div>
+          
+          <div class="annual-list">
+            <div class="annual-item">
+              <span class="item-icon">🛠️</span>
+              <div class="item-details">
+                <span class="item-label">Support Technique</span>
+                <span class="item-desc">Assistance à distance, dépannage</span>
+              </div>
+              <span class="item-cost">€300</span>
+            </div>
+            
+            <div class="annual-item">
+              <span class="item-icon">🔄</span>
+              <div class="item-details">
+                <span class="item-label">Mises à jour Logiciel</span>
+                <span class="item-desc">Nouvelles fonctionnalités, sécurité</span>
+              </div>
+              <span class="item-cost">€400</span>
+            </div>
+            
+            <div class="annual-item">
+              <span class="item-icon">📿</span>
+              <div class="item-details">
+                <span class="item-label">Renouvellement Bracelets</span>
+                <span class="item-desc">500 bracelets/an (remplacement)</span>
+              </div>
+              <span class="item-cost">€650</span>
+            </div>
+            
+            <div class="annual-item bonus">
+              <span class="item-icon">🎁</span>
+              <div class="item-details">
+                <span class="item-label">Réinstallation Gratuite</span>
+                <span class="item-desc">Si matériel remplacé (hors garantie)</span>
+              </div>
+              <span class="item-cost included">Inclus</span>
+            </div>
+          </div>
+          
+          <div class="annual-total-box">
+            <span class="total-note">💡 1ère année incluse</span>
+            <div class="total-price">
+              <span class="total-label">Total/an:</span>
+              <span class="total-amount">€1,350</span>
+            </div>
+          </div>
+          
+          <div class="warranty-note">
+            <strong>Garantie matériel:</strong> 2 ans constructeur<br>
+            <strong>Après garantie:</strong> Remplacement à charge hôpital, réinstallation gratuite
           </div>
         </div>
       </div>
@@ -172,14 +192,14 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
-  padding: 40px 60px;
+  padding: 35px 60px;
   position: relative;
   overflow: hidden;
 }
 
 .title-section {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
   z-index: 10;
 }
 
@@ -194,269 +214,424 @@ onMounted(() => {
   background: rgba(16, 185, 129, 0.15);
   color: var(--green);
   border: 1px solid rgba(16, 185, 129, 0.3);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 h2 {
   font-size: 36px;
   font-weight: 800;
   color: var(--white);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .highlight { color: var(--green); }
 
 .subtitle {
-  font-size: 16px;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .content-wrapper {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1000px;
   display: flex;
   flex-direction: column;
   gap: 20px;
   z-index: 1;
 }
 
-/* Price Section */
-.price-section {
-  display: grid;
-  grid-template-columns: 1.5fr 0.5fr;
-  gap: 20px;
+/* Total Card */
+.total-card {
+  text-align: center;
+  padding: 25px 40px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(59, 130, 246, 0.1) 100%);
+  border: 2px solid rgba(16, 185, 129, 0.4);
+  border-radius: 24px;
 }
 
-/* Budget Cards */
-.budget-card {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 24px;
-  transition: all 0.3s ease;
-}
-
-.budget-card:hover {
-  border-color: rgba(16, 185, 129, 0.3);
-}
-
-.main-card {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
-  border-color: rgba(16, 185, 129, 0.3);
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-}
-
-.card-badge {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  padding: 6px 12px;
-  background: rgba(16, 185, 129, 0.2);
-  color: var(--green);
-  border-radius: 100px;
-}
-
-.card-badge.small {
-  font-size: 9px;
-  padding: 4px 8px;
-}
-
-.card-spec {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
-}
-
-/* Price Display */
-.price-display {
+.total-price {
   display: flex;
   align-items: baseline;
-  gap: 5px;
-  margin-bottom: 20px;
+  justify-content: center;
+  gap: 8px;
 }
 
 .currency {
-  font-size: 24px;
+  font-size: 36px;
   font-weight: 700;
   color: var(--green);
 }
 
 .amount {
-  font-size: 48px;
-  font-weight: 800;
+  font-size: 72px;
+  font-weight: 900;
   color: var(--white);
 }
 
-.period {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.5);
-  margin-left: 10px;
+.total-label {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 5px;
 }
 
-/* Includes List */
-.includes-list {
+/* Breakdown Section */
+/* Main Grid - Breakdown + AMC side by side */
+.main-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1.1fr 0.9fr;
   gap: 20px;
-  margin-bottom: 20px;
 }
 
-.includes-section h4 {
+.breakdown-section {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.breakdown-section h3 {
   font-size: 12px;
   font-weight: 700;
-  color: var(--white);
-  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  text-align: center;
 }
 
-.includes-item {
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.column-header {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 6px;
-}
-
-.check {
-  color: var(--green);
-  font-weight: 700;
-}
-
-.includes-item span:last-child {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-/* Hospital Provides */
-.hospital-provides {
-  padding-top: 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.provides-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.provides-items {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-/* Side Cards */
-.side-cards {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.small-card {
-  text-align: center;
-  padding: 15px;
-}
-
-.small-price {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 3px;
-  margin: 8px 0;
-}
-
-.small-price .currency {
-  font-size: 16px;
-}
-
-.small-price .amount {
-  font-size: 28px;
-}
-
-.small-price .per-year {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.small-card.annual {
+  padding: 8px 10px;
   background: rgba(59, 130, 246, 0.1);
-  border-color: rgba(59, 130, 246, 0.3);
+  border-radius: 8px;
+  margin-bottom: 4px;
 }
 
-.small-card.annual .card-badge {
-  background: rgba(59, 130, 246, 0.2);
-  color: var(--blue-light);
+.column-header.subtotal {
+  background: rgba(245, 158, 11, 0.1);
 }
 
-/* ROI Section */
-.roi-section {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+.column-icon {
+  font-size: 14px;
 }
 
-.roi-card {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 20px;
-  background: rgba(0, 0, 0, 0.3);
-  border-radius: 16px;
-}
-
-.roi-icon {
-  font-size: 32px;
-}
-
-.roi-content {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.roi-title {
-  font-size: 13px;
+.column-title {
+  flex: 1;
+  font-size: 11px;
   font-weight: 700;
   color: var(--white);
 }
 
-.roi-text {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.6);
+.column-total {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--blue-light);
 }
 
-.roi-text strong {
-  color: #F87171;
+.column-header.subtotal .column-total {
+  color: #F59E0B;
 }
 
-.roi-highlight {
+.breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.breakdown-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.breakdown-item.highlight {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.item-name {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.item-price {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* Annual Maintenance Contract Section */
+.annual-section {
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.annual-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.annual-icon {
+  font-size: 18px;
+}
+
+.annual-title {
   font-size: 12px;
   font-weight: 700;
+  color: var(--white);
+  flex: 1;
+}
+
+.annual-badge {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  background: rgba(59, 130, 246, 0.3);
+  color: var(--blue-light);
+  border-radius: 100px;
+}
+
+.annual-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.annual-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.annual-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.annual-item.bonus {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.annual-item .item-icon {
+  font-size: 20px;
+}
+
+.annual-item .item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+}
+
+.annual-item .item-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.annual-item .item-desc {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.annual-item .item-cost {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--blue-light);
+}
+
+.annual-item .item-cost.included {
   color: var(--green);
+  font-size: 11px;
+}
+
+.annual-total-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  margin-top: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+}
+
+.annual-total-box .total-note {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.annual-total-box .total-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.annual-total-box .total-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.annual-total-box .total-amount {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--blue-light);
+}
+
+.warranty-note {
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.5;
+}
+
+.warranty-note strong {
+  color: rgba(255, 255, 255, 0.7);
 }
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .price-section {
+  .main-grid {
     grid-template-columns: 1fr;
+    gap: 15px;
   }
   
-  .side-cards {
-    flex-direction: row;
+  .amount {
+    font-size: 56px;
+  }
+}
+
+@media (max-width: 768px) {
+  .budget-slide {
+    padding: 20px;
+    overflow-y: auto;
   }
   
-  .includes-list {
-    grid-template-columns: 1fr;
+  .title-section {
+    margin-bottom: 15px;
   }
   
-  .roi-section {
+  h2 {
+    font-size: 24px !important;
+  }
+  
+  .subtitle {
+    font-size: 12px;
+  }
+  
+  .total-card {
+    padding: 15px 20px;
+  }
+  
+  .amount {
+    font-size: 42px;
+  }
+  
+  .currency {
+    font-size: 24px;
+  }
+  
+  .total-label {
+    font-size: 12px;
+  }
+  
+  .main-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .breakdown-section,
+  .annual-section {
+    padding: 12px;
+  }
+  
+  .breakdown-section h3 {
+    font-size: 10px;
+    margin-bottom: 8px;
+  }
+  
+  .column-header {
+    padding: 6px 8px;
+  }
+  
+  .column-title {
+    font-size: 10px;
+  }
+  
+  .column-total {
+    font-size: 10px;
+  }
+  
+  .breakdown-item {
+    padding: 4px 8px;
+  }
+  
+  .item-name, .item-price {
+    font-size: 9px;
+  }
+  
+  .annual-list {
+    gap: 6px;
+  }
+  
+  .annual-item {
+    padding: 8px 10px;
+  }
+  
+  .annual-item .item-icon {
+    font-size: 16px;
+  }
+  
+  .annual-item .item-label {
+    font-size: 10px;
+  }
+  
+  .annual-item .item-desc {
+    font-size: 8px;
+  }
+  
+  .annual-item .item-cost {
+    font-size: 12px;
+  }
+  
+  .annual-total-box {
+    padding: 10px;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+  
+  .annual-total-box .total-amount {
+    font-size: 18px;
+  }
+  
+  .warranty-note {
+    font-size: 8px;
+    padding: 8px;
   }
 }
 </style>

@@ -111,7 +111,7 @@ onMounted(() => {
             </div>
           </div>
           <div class="node-label">Base de données</div>
-          <div class="node-detail">HMS Serveur local</div>
+          <div class="node-detail">Sentinel Serveur local</div>
         </div>
         
         <!-- Patient Info Node -->
@@ -668,3 +668,4 @@ h2 {
   }
 }
 </style>
+

@@ -120,7 +120,7 @@ onMounted(() => {
         <div class="node server-node">
           <div class="node-icon">🖥️</div>
           <div class="node-badge server">LOCAL</div>
-          <div class="node-label">Serveur HMS</div>
+          <div class="node-label">Serveur Sentinel</div>
           <div class="node-detail">Base de données sécurisée</div>
           <div class="server-lights">
             <span class="light green"></span>
@@ -555,3 +555,4 @@ h2 {
   }
 }
 </style>
+

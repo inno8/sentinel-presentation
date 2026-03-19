@@ -41,14 +41,14 @@ onMounted(() => {
     <!-- Content -->
     <div class="hero-content">
       <div class="hero-text">
-        <span class="tag">SYSTÈME HMS</span>
+        <span class="tag">SYSTÈME Sentinel</span>
         <h1 ref="headline">
           Protégez chaque<br>
           <span class="gradient-text">famille</span>
         </h1>
         <p ref="subheadline" class="subtitle">
           Zéro vol de bébé. Vérification instantanée.<br>
-          Sécurité totale pour CHU Campus de Lomé.
+          Sécurité totale pour vos maternités.
         </p>
         <div ref="cta" class="cta-row">
           <span class="cta-hint">
@@ -245,3 +245,4 @@ h1 {
   }
 }
 </style>
+

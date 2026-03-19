@@ -70,6 +70,27 @@ This document outlines all hardware provided by HMS (itec) for a complete hospit
 | **External Backup Drive** | 2TB USB 3.0 (weekly offline backup) | 1 | €80 | €80 |
 | | | | **Subtotal** | **€260** |
 
+### 🚪 Exit Door Security System (2 doors)
+
+| Item | Specification | Qty | Unit Price | Total |
+|------|---------------|-----|------------|-------|
+| **Electric Strike Lock** | Fail-secure, 12V DC, 1000kg holding force | 2 | €120 | €240 |
+| **NFC Reader (Wall-mount)** | ACR122U or equivalent, weatherproof housing | 2 | €60 | €120 |
+| **Door Position Sensor** | Magnetic contact sensor, NC | 2 | €20 | €40 |
+| **Emergency Break Glass** | Manual release + alarm trigger | 2 | €30 | €60 |
+| **Lock Controller Board** | Relay module, connects to HMS server | 2 | €40 | €80 |
+| **Door Lock Backup Battery** | 12V 7Ah, 4h runtime for locks | 1 | €50 | €50 |
+| **Wiring & Installation** | Cables, conduits, labor | 1 set | €200 | €200 |
+| | | | **Subtotal** | **€790** |
+
+**How Exit Security Works:**
+1. Exit door is LOCKED by default (electric strike)
+2. Guard scans mother's bracelet → system verifies identity
+3. Guard scans baby's bracelet → system verifies mother-baby link
+4. BOTH valid? → Door unlocks for 10 seconds → auto-locks after
+5. Invalid/mismatch? → Door stays locked → Alarm triggers
+6. Emergency: Break glass releases door + triggers alarm + logs event
+
 ---
 
 ## HARDWARE TOTAL
@@ -83,7 +104,8 @@ This document outlines all hardware provided by HMS (itec) for a complete hospit
 | NFC Equipment | €190 |
 | NFC Wristbands | €940 |
 | Security & Housing | €260 |
-| **HARDWARE TOTAL** | **€4,455** |
+| Exit Door Security (2 doors) | €790 |
+| **HARDWARE TOTAL** | **€5,245** |
 
 ---
 
@@ -115,51 +137,61 @@ The following items are **NOT included** and must be provided by the hospital:
 
 ## COMPLETE PRICING SUMMARY
 
-### Medium Hospital (CHU Campus - 200 beds, ~2000 births/year)
+### Medium Hospital (200 beds, ~2000 births/year, 2 exit doors)
 
 | Category | Amount |
 |----------|--------|
-| Hardware (HMS-provided) | €4,455 |
+| Hardware (HMS-provided) | €5,245 |
 | Software & Services | €6,600 |
-| **GRAND TOTAL** | **€11,055** |
-| **Rounded** | **€11,000** |
+| **GRAND TOTAL** | **€11,845** |
+| **Rounded** | **€12,000** |
 
 ### Additional Hospitals (software already developed)
 
 | Category | Amount |
 |----------|--------|
-| Hardware (HMS-provided) | €4,455 |
+| Hardware (HMS-provided) | €5,245 |
 | Software License | €2,000 |
 | Installation & Training | €2,000 |
 | First Year Support | €600 |
-| **TOTAL** | **€9,055** |
-| **Rounded** | **€9,000** |
+| **TOTAL** | **€9,845** |
+| **Rounded** | **€10,000** |
 
 ---
 
-## ANNUAL RECURRING COSTS
+## ANNUAL MAINTENANCE CONTRACT (AMC) — MANDATORY
 
-| Item | Cost/Year |
-|------|-----------|
-| Wristband refill (~200/year) | €300 |
-| Cloud backup (optional) | €120 |
-| Support & Updates | €600 |
-| **TOTAL/YEAR** | **€1,020** |
+Starting Year 2, hospitals must maintain an active AMC.
+
+| Service | Large Hospital |
+|---------|----------------|
+| Technical Support (remote) | €300 |
+| Software Updates & Security | €400 |
+| Wristband Renewal (500/year) | €650 |
+| Free Reinstallation (if hardware replaced) | Included |
+| **TOTAL AMC/YEAR** | **€1,350** |
+
+**AMC by hospital size:**
+- Small (<100 beds): €900/year
+- Medium (100-300 beds): €1,100/year
+- Large (300+ beds): €1,350/year
+
+**Note:** 1st year AMC is included in installation price.
 
 ---
 
 ## PAYMENT TERMS
 
 **Option A: Full Payment**
-- €11,000 upfront
-- 10% discount = €9,900
+- €12,000 upfront
+- 10% discount = €10,800
 
 **Option B: 50/50 Split**
-- €5,500 at contract signing
-- €5,500 at go-live
+- €6,000 at contract signing
+- €6,000 at go-live
 
 **Option C: Monthly (12 months)**
-- €1,000/month × 12 = €12,000
+- €1,100/month × 12 = €13,200
 - Includes first year support
 
 ---

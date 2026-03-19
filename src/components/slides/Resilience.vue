@@ -94,7 +94,7 @@ onMounted(() => {
         <div class="comparison-header">
           <span></span>
           <span class="col-header bad">Systèmes Cloud</span>
-          <span class="col-header good">HMS Local</span>
+          <span class="col-header good">Sentinel Local</span>
         </div>
         
         <div class="comparison-row">
@@ -416,3 +416,4 @@ h2 {
   }
 }
 </style>
+

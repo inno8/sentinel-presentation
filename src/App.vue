@@ -6,8 +6,10 @@ import gsap from 'gsap'
 import HeroSlide from './components/slides/HeroSlide.vue'
 import ProblemCrisis from './components/slides/ProblemCrisis.vue'
 import ProblemCHU from './components/slides/ProblemCHU.vue'
+import SystemOverview from './components/slides/SystemOverview.vue'
 import SystemArchitecture from './components/slides/SystemArchitecture.vue'
 import CompleteFlow from './components/slides/CompleteFlow.vue'
+import ExitSecurity from './components/slides/ExitSecurity.vue'
 import SolutionOverview from './components/slides/SolutionOverview.vue'
 import HowItWorks1 from './components/slides/HowItWorks1.vue'
 import HowItWorks2 from './components/slides/HowItWorks2.vue'
@@ -23,12 +25,14 @@ const slides = [
   HeroSlide,
   ProblemCrisis,
   ProblemCHU,
+  SystemOverview,      // NEW: System overview before diving into details
   SolutionOverview,
   HowItWorks1,
   HowItWorks2,
   HowItWorks3,
   SystemArchitecture,
   CompleteFlow,
+  ExitSecurity,
   Scenarios,
   Security,
   Resilience,
@@ -303,5 +307,56 @@ body {
   background: var(--white);
   width: 24px;
   border-radius: 4px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .slide-counter {
+    top: 12px;
+    right: 12px;
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  
+  .nav-hint {
+    display: none;
+  }
+  
+  .nav-dots {
+    bottom: 16px;
+    gap: 6px;
+  }
+  
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .nav-dot.active {
+    width: 18px;
+  }
+}
+
+/* Slide base mobile styles */
+@media (max-width: 768px) {
+  .slide {
+    padding: 20px !important;
+  }
+  
+  .slide h1 {
+    font-size: 28px !important;
+  }
+  
+  .slide h2 {
+    font-size: 24px !important;
+  }
+  
+  .slide h3 {
+    font-size: 18px !important;
+  }
+  
+  .slide p {
+    font-size: 14px !important;
+  }
 }
 </style>

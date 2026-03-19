@@ -62,6 +62,44 @@ onMounted(() => {
             <span>Nous n'avons jamais accès à vos données patient</span>
           </div>
         </div>
+        
+        <!-- Regulatory Compliance -->
+        <div class="compliance-section">
+          <div class="compliance-header">
+            <span class="compliance-icon">⚖️</span>
+            <span class="compliance-title">Conformité Réglementaire</span>
+          </div>
+          <div class="compliance-grid">
+            <div class="compliance-item">
+              <span class="flag">🇹🇬</span>
+              <div class="compliance-info">
+                <strong>Loi N° 2019-014</strong>
+                <span>Protection des Données Personnelles du Togo</span>
+              </div>
+            </div>
+            <div class="compliance-item">
+              <span class="flag">🌍</span>
+              <div class="compliance-info">
+                <strong>Convention de Malabo</strong>
+                <span>Union Africaine - Cybersécurité</span>
+              </div>
+            </div>
+            <div class="compliance-item">
+              <span class="flag">🏛️</span>
+              <div class="compliance-info">
+                <strong>IPDCP</strong>
+                <span>Instance de Protection des Données (Togo)</span>
+              </div>
+            </div>
+            <div class="compliance-item">
+              <span class="flag">🌐</span>
+              <div class="compliance-info">
+                <strong>CEDEAO/ECOWAS</strong>
+                <span>Acte Additionnel Protection Données</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -240,6 +278,74 @@ h2 {
   color: rgba(255, 255, 255, 0.7);
 }
 
+/* Compliance Section */
+.compliance-section {
+  margin-top: 24px;
+  padding: 20px;
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 16px;
+}
+
+.compliance-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.compliance-icon {
+  font-size: 24px;
+}
+
+.compliance-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue-light);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.compliance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.compliance-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.compliance-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.flag {
+  font-size: 22px;
+}
+
+.compliance-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.compliance-info strong {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.compliance-info span {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
 @media (max-width: 1024px) {
   .content-wrapper {
     grid-template-columns: 1fr;
@@ -252,5 +358,8 @@ h2 {
   
   .security-item { text-align: left; }
   .guarantee-box { text-align: left; }
+  .compliance-section { text-align: left; }
+  .compliance-grid { grid-template-columns: 1fr; }
 }
 </style>
+

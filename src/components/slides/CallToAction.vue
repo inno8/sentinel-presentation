@@ -29,7 +29,7 @@ onMounted(() => {
         </h2>
         <p class="subtitle">
           Garantissez zéro vol de bébé.<br>
-          CHU Campus modernise (2026-2030). Soyez le leader.
+          Les hôpitaux se modernisent (2026-2030). Soyez le leader.
         </p>
       </div>
       
@@ -208,3 +208,4 @@ h2 {
   .btn { justify-content: center; }
 }
 </style>
+

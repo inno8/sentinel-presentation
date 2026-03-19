@@ -15,7 +15,7 @@ onMounted(() => {
   <div class="slide scenarios-slide">
     <div ref="title" class="title-section">
       <h2>Scénarios <span class="highlight">réels</span></h2>
-      <p>Comment HMS protège dans chaque situation</p>
+      <p>Comment Sentinel protège dans chaque situation</p>
     </div>
     
     <div ref="cards" class="scenarios-grid">
@@ -200,3 +200,4 @@ h2 {
   h2 { font-size: 40px; }
 }
 </style>
+

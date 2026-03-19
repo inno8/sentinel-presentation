@@ -67,10 +67,10 @@ onMounted(() => {
             </div>
             
             <div class="contact-item">
-              <span class="contact-icon">🏢</span>
+              <span class="contact-icon">🛡️</span>
               <div class="contact-text">
-                <span class="label">Entreprise</span>
-                <span class="value">itec</span>
+                <span class="label">Solution</span>
+                <span class="value">Sentinel</span>
               </div>
             </div>
             
@@ -93,8 +93,8 @@ onMounted(() => {
     
     <!-- Footer -->
     <div class="footer">
-      <span>HMS — Système de suivi patient</span>
-      <span>© 2026 itec</span>
+      <span>🛡️ Sentinel — Plateforme de Gestion Hospitalière</span>
+      <span>© 2026 Sentinel</span>
     </div>
   </div>
 </template>
@@ -286,3 +286,4 @@ onMounted(() => {
   .faq-section h2 { font-size: 32px; }
 }
 </style>
+

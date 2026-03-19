@@ -32,14 +32,14 @@ onMounted(() => {
     <div class="slide-header">
       <div class="logo">
         <span class="logo-icon">🏥</span>
-        <span class="logo-text">CHU Campus</span>
+        <span class="logo-text">Hôpital Type</span>
       </div>
     </div>
     
     <!-- Main content -->
     <div class="content-wrapper">
       <div ref="title" class="title-section">
-        <h2>CHU Campus <span class="highlight">aujourd'hui</span></h2>
+        <h2>Votre hôpital <span class="highlight">aujourd'hui</span></h2>
         <p class="subtitle">Situation actuelle de la maternité</p>
       </div>
       
@@ -314,3 +314,4 @@ h2 {
   }
 }
 </style>
+

@@ -14,7 +14,7 @@ onMounted(() => {
 <template>
   <div class="slide why-slide">
     <div ref="title" class="title-section">
-      <h2>Pourquoi choisir <span class="highlight">HMS</span></h2>
+      <h2>Pourquoi choisir <span class="highlight">Sentinel</span></h2>
     </div>
     
     <div ref="reasons" class="reasons-list">
@@ -155,3 +155,4 @@ h2 {
   .reason-number { display: none; }
 }
 </style>
+

@@ -14,7 +14,7 @@ onMounted(() => {
 <template>
   <div class="slide benefits-slide">
     <div ref="title" class="title-section">
-      <h2>Pourquoi CHU Campus <span class="highlight">a besoin de HMS</span></h2>
+      <h2>Pourquoi votre hôpital <span class="highlight">a besoin de Sentinel</span></h2>
     </div>
     
     <div ref="grid" class="benefits-grid">
@@ -52,7 +52,7 @@ onMounted(() => {
         <div class="card-icon">⭐</div>
         <h3>RÉPUTATION</h3>
         <ul>
-          <li>Premier hôpital au Togo avec HMS</li>
+          <li>Premier hôpital au Togo avec Sentinel</li>
           <li>Leader en sécurité patient</li>
           <li>Confiance des familles</li>
         </ul>
@@ -169,3 +169,4 @@ h2 {
   h2 { font-size: 36px; }
 }
 </style>
+

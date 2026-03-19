@@ -38,7 +38,7 @@ onMounted(() => {
       <div ref="content" class="text-content">
         <span class="tag success">LA SOLUTION</span>
         <h2>
-          HMS: Vérification<br>
+          Sentinel: Vérification<br>
           <span class="gradient-text">à 100%</span>
         </h2>
         <p class="description">
@@ -328,3 +328,4 @@ h2 {
   }
 }
 </style>
+
